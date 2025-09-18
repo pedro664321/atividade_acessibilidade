@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>acess</title>
+  <style>
+    body {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin: 10px 0;
+    }
+
+    .cabeça {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+      margin-bottom: 30px;
+    }
+
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 150px);
+      gap: 30px;
+      justify-content: center;
+      margin-top: 20px;
+      margin-bottom: 30px;
+    }
+
+    .ico-pretobranco {
+      filter: grayscale(100%);
+    }
+
+    .tool-btn {
+      background: #f2f2f2;
+      border: 2px solid #999;
+      padding: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+    }
+
+    .tool-btn img {
+      width: 32px;
+      height: 32px;
+    }
+
+    .tool-btn2 {
+      background: #f2f2f2;
+      border: 2px solid #999;
+      padding: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 180px;
+      height: 180px;
+    }
+
+    .tool-btn2 img {
+      width: 160px;
+      height: 160px;
+    }
+
+    .alto-contraste {
+      background: black !important;
+      color: yellow !important;
+    }
+
+    .preto-e-branco {
+      filter: grayscale(100%);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cabeça">
+    <button id="alternar-contraste" class="tool-btn" title="Alto contraste">
+      <img src="imagens/ico-altocontraste.png" alt="contraste">
+    </button>
+    <button id="aumentar-texto" class="tool-btn" title="Aumentar texto">
+      <img src="imagens/ico-amais.png" alt="a+">
+    </button>
+    <button id="diminuir-texto" class="tool-btn" title="Diminuir texto">
+      <img src="imagens/ico-amenos.png" alt="a-">
+    </button>
+    <button class="tool-btn" title="Libras">
+      <img src="imagens/ico-libras.png" alt="libras">
+    </button>
+    <button id="preto-e-branco" class="tool-btn" title="Preto e branco">
+      <img src="imagens/ico-pretobranco.png" alt="pb">
+    </button>
+    <button class="tool-btn" title="Leitor de voz">
+      <img src="imagens/ico-voz.png" alt="voz">
+    </button>
+  </div>
+
+  <h1>testando ferramentas ACD</h1>
+  <p class="subtitle">Testando link <a href="#">clique aqui</a></p>
+
+  <div class="icons-grid">
+    <button class="tool-btn2"><img src="imagens/Capturar.PNG" alt="1"></button>
+    <button class="tool-btn2"><img src="imagens/Capturar2.PNG" alt="2"></button>
+    <button class="tool-btn2"><img src="imagens/Capturar3.PNG" alt="3"></button>
+    <button class="tool-btn2"><img src="imagens/Capturar4.PNG" alt="4"></button>
+    <button class="tool-btn2"><img src="imagens/Capturar5.PNG" alt="5"></button>
+    <button class="tool-btn2"><img src="imagens/Capturar6.PNG" alt="6"></button>
+  </div>
+
+  <script type="text/javascript">
+    window.onload = function () {
+      var corpoDaPagina = document.querySelector('body');
+      var aumentarTexto = document.getElementById('aumentar-texto');
+      var diminuirTexto = document.getElementById('diminuir-texto');
+
+      var fontSize = 100;
+      var qntAumentarDiminuir = 10;
+
+      aumentarTexto.addEventListener('click', function () {
+        fontSize += qntAumentarDiminuir;
+        corpoDaPagina.style.fontSize = fontSize + '%';
+      });
+
+      diminuirTexto.addEventListener('click', function () {
+        fontSize -= qntAumentarDiminuir;
+        corpoDaPagina.style.fontSize = fontSize + '%';
+      });
+    }
+  </script>
+
+  <script>
+    document.getElementById('alternar-contraste').addEventListener('click', function () {
+      document.body.classList.toggle('alto-contraste');
+    });
+  </script>
+
+  <script>
+    document.getElementById('preto-e-branco').addEventListener('click', function () {
+      document.body.classList.toggle('preto-e-branco');
+    });
+  </script>
+
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper">
+      </div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+</body>
+</html>
